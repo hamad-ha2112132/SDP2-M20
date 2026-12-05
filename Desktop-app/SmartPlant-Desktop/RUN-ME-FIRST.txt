@@ -1,0 +1,67 @@
+SMART PLANT DASHBOARD - QUICK START
+====================================
+
+FIRST TIME ONLY
+---------------
+1. Open this folder in File Explorer.
+2. Click once on the address bar at the top, type   powershell
+   over it, and press Enter.
+3. Type this one line and press Enter:
+
+       pip install pyserial
+
+That is the only thing to install. The window itself is built with
+Tkinter, which comes with Python already - so there is no virtual
+environment, no execution-policy error, and no browser engine.
+
+
+TEST IT WITHOUT THE ESP32
+-------------------------
+       python app.py --mock
+
+A window opens with simulated readings that cross every threshold,
+so you can watch the fan turn on and the messages change.
+
+
+RUN IT WITH THE ESP32
+---------------------
+1. Close the Arduino Serial Monitor first. Only one program can hold
+   a port at a time - this is the most common reason it won't connect.
+2. Plug the board in over USB, or pair it over Bluetooth.
+3. Type:
+
+       python app.py
+
+4. Pick your board from the dropdown and click Connect.
+
+
+BLUETOOTH
+---------
+Pair the board in Windows Settings > Bluetooth & devices > Add device.
+Look for "SmartPlant". If it asks for a PIN, try 1234 or 0000.
+
+Windows creates two COM ports for it. In the app's dropdown they are
+marked [Bluetooth] - choose the OUTGOING one. If you're not sure which
+is which, just try one; if no data arrives in ten seconds, try the other.
+
+
+IF SOMETHING GOES WRONG
+-----------------------
+"No serial ports found"
+    Board not plugged in, driver missing, or the USB cable is
+    charge-only with no data wires. Try another cable.
+
+"Port error" and it keeps retrying
+    The Arduino Serial Monitor is still open. Close it.
+
+Connects but no data appears
+    Wrong port. Press Refresh, pick a different one.
+
+Gauges show --
+    The DHT11 sends -99 when it fails. Check its data pin on GPIO 4.
+
+
+LOGGING FOR YOUR REPORT
+-----------------------
+Tick "Log to CSV" and every reading is saved to log.csv in this
+folder with a timestamp. Open it in Excel for graphs and tables.
